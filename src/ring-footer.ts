@@ -10,6 +10,9 @@
  */
 import { footerHtml, footerHtmlSync } from '@profullstack/footer'
 
+/** Sanity cap on a fetched footer. The template carries 480+ launch-directory icons since 0.10 (~145 KB). */
+const MAX_FOOTER = 1_000_000
+
 type FooterOptions = Parameters<typeof footerHtmlSync>[0]
 
 export function ringFooterOptions(links: { label: string; href: string }[]): FooterOptions {
@@ -36,7 +39,7 @@ export function ringFooter(): string {
 
 /** Accept a rendered footer only when it still links the ring. */
 export function setRingFooter(next: unknown): boolean {
-  if (typeof next !== 'string' || !next.includes('/ring/profullstack') || next.length > 64_000) return false
+  if (typeof next !== 'string' || !next.includes('/ring/profullstack') || next.length > MAX_FOOTER) return false
   html = next
   return true
 }
