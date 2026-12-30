@@ -90,6 +90,8 @@ main { max-width: 960px; margin: 0 auto; padding: 0 16px 3rem; }
 /* @profullstack/footer (src/ring-footer.ts) on one wrapping row: links, ring nav, copyright. */
 footer.pfs-footer { color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
 footer.pfs-footer .pfs-footer__inner { padding: 1rem 16px; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .4rem 1.1rem; }
+/* In a wrapping row the launch-directory strip (a size container) shrinks to nothing: give it its own line. */
+footer.pfs-footer .pfs-footer__strip { flex: 0 0 100%; min-width: 0; }
 /* crawlproof ad units (cross-origin frames) */
 .ad-unit { max-width: 960px; margin: 10px auto; padding: 0 16px; }
 .ad-unit iframe { border: 0; display: block; background: transparent; width: 100%; height: 40px; }
